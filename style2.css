@@ -63,7 +63,7 @@ h2::before, h2::after {
     content: '';
     display: block;
     height: 2px;
-    background: #f7dc8d;
+    background: url('画像②') left top / 100% #f7dc8d;
 }
 
 h2::before {
@@ -103,7 +103,7 @@ h4 > span::after {
     display: block;
     width: 100%;
     height: 3px;
-    background: #f7dc8d;
+    background: url('画像②') left top / 100% #f7dc8d;
 }
 
 ul,ol {
@@ -277,7 +277,7 @@ input[type],textarea,button,select {
     display: block;
     height: 2px;
     margin: 3em 0 2em;
-    background: #f7dc8d;
+    background: url('画像②') left top / 100% #f7dc8d;
 }
 
 
