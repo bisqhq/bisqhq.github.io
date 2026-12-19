@@ -514,10 +514,11 @@ h1::after {
         writing-mode: horizontal-tb;
     }
 
-    h1 {
-  font-family: 'Shippori Mincho B1', serif;
-}
     #backTop::before {
         content: none;
     }
+}
+
+    h1 {
+  font-family: 'Shippori Mincho B1', serif;
 }
