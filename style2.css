@@ -1,7 +1,3 @@
-<meta charset="UTF-8"><!-- 文字コードの指定 -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa&display=swap"><!-- GoogleFonts -->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script><!-- jQuery -->
-<style type="text/css">
 /* フォントのライセンス表記 */
 /*
 'Comfortaa' is licensed under the Open Font License.
@@ -440,7 +436,3 @@ h1::after {
         content: none;
     }
 }
-</style>
-
-
-
