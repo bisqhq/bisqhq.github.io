@@ -1,5 +1,7 @@
 @charset "UTF-8";
 
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500&display=swap');
+
 html {
     overflow-y: scroll;
 }
@@ -133,11 +135,12 @@ p {
 }
 
 .pageWrap a {
-    color: #f08300;
+    color: #999;
+    transition: color .3s;
 }
 
 .pageWrap a:hover {
-    color: #333;
+    color: #666;
 }
 
 .contentsWrap {
@@ -145,7 +148,7 @@ p {
 }
 
 .mainContents a:visited {
-    color: #b9a77c;
+    color: #bbb;
 }
 
 .contentsWrap > section {
@@ -266,7 +269,7 @@ input[type],textarea,button,select {
 .textNav li a {
     display: inline-block;
     padding: 3px .5em;
-    color: #333;
+    color: #999;
 }
 
 .atogaki::before {
@@ -328,7 +331,7 @@ h1::after {
 .contentsNav li a {
     display: inline-block;
     padding: 3px 1em;
-    color: #333;
+    color: #999;
     transition: .3s;
 }
 
@@ -371,7 +374,7 @@ h1::after {
 }
 
 .mainFooter a {
-    color: #f08300;
+    color: #999;
 }
 
 
