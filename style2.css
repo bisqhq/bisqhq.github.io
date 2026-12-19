@@ -484,6 +484,7 @@ h1::after {
     }
 
     .contentsNav li a {
+        color: #333;
         padding: .5em 0;
         font-size: 1rem;
         text-orientation: sideways;
