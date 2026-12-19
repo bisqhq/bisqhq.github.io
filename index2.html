@@ -1,0 +1,204 @@
+<a id="top"></a><!-- ←スクロール用アンカー -->
+<div class="pageWrap">
+
+<header class="contentsHeader">
+<h1>main contents</h1>
+</header>
+
+<nav id="contentsNav" class="contentsNav">
+<ul>
+<li><a href="#box1">link</a></li>
+<li><a href="#box2">link</a></li>
+<li><a href="#box3">link</a></li>
+<li><a href="#box4">link</a></li>
+<li class="back"><a id="backTop" href="#top">↑</a></li>
+</ul>
+</nav>
+
+<div class="contentsWrap">
+
+<!-- 説明など -->
+<div class="about">
+
+<section>
+<h3>iformation</h3>
+<p>全体的な傾向や注意書きなど。<br>
+<a href="">リンク</a>と<em>強調</em></p>
+<p>最新の話には<span class="new">このマーク</span>がついてます。</p>
+</section>
+
+<section>
+<h3>name change</h3>
+<!-- 名前変換フォーム（ダミー） -->
+<form class="nameChange">
+<input type="text" placeholder="名字" class="enter">
+<input type="text" placeholder="名前" class="enter">
+<input type="submit" value="input" class="button">
+</form>
+<!-- /名前変換フォーム（ダミー） -->
+</section>
+
+</div><!-- /about -->
+<!-- /説明など -->
+
+
+<!-- メインコンテンツ -->
+<main class="mainContents">
+<section id="box1">
+<h2><span>sample</span></h2>
+<section>
+<h2><span>h2</span></h2>
+<h3>h3</h3>
+<h4>h4</h4>
+<p>h2は余白調整のためspanで囲んでます。</p>
+<p><a href="">リンク</a>と<em>強調</em></p>
+</section>
+<h4>横リスト</h4>
+<ul class="listYoko list">
+<li class="info">説明など</li>
+<li><a href="URL">１</a></li>
+<li><a href="">２</a></li>
+<li><a href="">３</a></li>
+<li><a href="">４</a></li>
+<li><a href="">５</a></li>
+<li><a href="">６</a></li>
+<li><a href="">７</a></li>
+<li><a href="">８</a></li>
+<li><a href="">９</a></li>
+</ul>
+<h4>縦リスト</h4>
+<p>PC版２カラム、スマホ版１カラム</p>
+<ul class="listTate list">
+<li><a href="">タイトル</a></li>
+<li><a href="">タイトル</a></li>
+<li><a href="">タイトル</a></li>
+<li><a href="">タイトル</a></li>
+<li><a href="">タイトル</a></li>
+</ul>
+</section>
+
+<section id="box2">
+<h2><span>category</span></h2>
+<h4>タイトル</h4>
+<ul class="listYoko list">
+<li class="info">誰々が何々する話です。</li>
+<li><a href="URL">１</a></li>
+<li><a href="">２</a></li>
+<li><a href="">３</a></li>
+<li><a href="">４</a></li>
+<li><a href="">５</a></li>
+<li><a href="">６</a></li>
+<li><a href="">７</a></li>
+<li><a href="">８</a></li>
+<li><a href="">９</a></li>
+<li><a href="">１０</a></li>
+<li><a href="">番外編１</a></li>
+<li class="new"><a href="">番外編２</a></li>
+</ul>
+</section>
+
+<section id="box3">
+<h2><span>category</span></h2>
+<h4>タイトル</h4>
+<ul class="listYoko list">
+<li class="info">誰々が何々する話です。</li>
+<li><a href="URL">１</a></li>
+<li><a href="">２</a></li>
+<li><a href="">３</a></li>
+<li><a href="">４</a></li>
+<li><a href="">５</a></li>
+<li><a href="">６</a></li>
+<li><a href="">７</a></li>
+<li><a href="">８</a></li>
+<li><a href="">９</a></li>
+<li><a href="">１０</a></li>
+<li><a href="">番外編１</a></li>
+<li class="new"><a href="">番外編２</a></li>
+</ul>
+</section>
+
+<section id="box4">
+<h2><span>category</span></h2>
+<h4>タイトル</h4>
+<ul class="listYoko list">
+<li class="info">誰々が何々する話です。</li>
+<li><a href="URL">１</a></li>
+<li><a href="">２</a></li>
+<li><a href="">３</a></li>
+<li><a href="">４</a></li>
+<li><a href="">５</a></li>
+<li><a href="">６</a></li>
+<li><a href="">７</a></li>
+<li><a href="">８</a></li>
+<li><a href="">９</a></li>
+<li><a href="">１０</a></li>
+<li><a href="">番外編１</a></li>
+<li class="new"><a href="">番外編２</a></li>
+</ul>
+</section>
+</main>
+<!-- /mainContents -->
+<!-- /メインコンテンツ -->
+
+</div>
+<!-- /contentsWrap -->
+
+<!-- フッター（削除OK）※デフォルト非表示 -->
+<footer class="mainFooter">
+<p>designed by <a href="https://ragusnon.wwww.jp" rel="noopener">無糖</a></p>
+</footer>
+<!-- /フッター（削除OK） -->
+</div>
+<!-- /pageWrap -->
+
+<!-- jQuery -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+$(function(){
+
+//ページ内スクロール
+$('a[href^="#"]').on('click', function(){
+
+var $position = $($(this).attr('href')).offset().top;
+
+$('html, body').animate({scrollTop:$position}, 800, 'swing');
+return false;
+});
+
+
+$(window).on('scroll', function(){
+
+//ナビゲーションが上部に到達したときにstopのクラスを付与
+scroll = $(window).scrollTop();
+
+nav = $('#contentsNav');
+height = $('#contentsNav ul').outerHeight();
+point = nav.offset().top;
+
+if (scroll >= point) {
+$(nav).addClass('stop');
+} else {
+$(nav).removeClass('stop');
+}
+
+//表示中のボックスに対応するメニューリンクにactiveのクラスを付与
+$('[id^="box"]').each(function(){
+
+var id = $(this).attr('id');
+var target = $('#contentsNav a[href="#' + id + '"]');
+
+var offset = $(this).offset().top;
+var boxTop = offset - $(window).height() * 0.05;
+var boxBottom = offset + $(this).outerHeight();
+
+if (boxTop <= scroll && scroll <= boxBottom) {
+$(target).addClass('active');
+} else {
+$(target).removeClass('active');
+}
+});
+
+});
+});
+</script>
+<!-- /jQuery -->
