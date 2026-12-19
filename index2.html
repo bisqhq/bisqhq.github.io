@@ -52,13 +52,12 @@ https://bisqhq.github.io/<br>
     
 <section>
 <h3>name change</h3>
-<!-- 名前変換フォーム（ダミー） -->
-<form class="nameChange">
-<input type="text" placeholder="名字" class="enter">
-<input type="text" placeholder="名前" class="enter">
-<input type="submit" value="input" class="button">
-</form>
-<!-- /名前変換フォーム（ダミー） -->
+<div class="name-form">
+<input type="text" id="seiInput" value="苗字" style="width: 80px;"> 
+<input type="text" id="meiInput" value="名前" style="width: 80px;"> 
+<input type="button" value="○" onclick="saveName()" style="cursor: pointer; height: auto; width: 40px; background: #f7dc8d; color: #000; border: none;">
+</div>
+<div id="saveMessage" style="margin-top: 5px; font-size: 0.7rem; color: #f08300;"></div>
 </section>
 
 <section>
@@ -215,5 +214,8 @@ $(target).removeClass('active');
 });
 </script>
 <!-- /jQuery -->
+
+
+
 </body>
 </html>
