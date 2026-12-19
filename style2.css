@@ -184,6 +184,11 @@ input[type],textarea,button,select {
     margin: 5vh 0;
 }
 
+.about > section {
+    flex: 1;
+    min-width: 0;
+}
+
 /* 名前変換フォーム */
 .nameChange {
     padding: 0 2em;
