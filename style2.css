@@ -331,7 +331,7 @@ h1::after {
 .contentsNav li a {
     display: inline-block;
     padding: 3px 1em;
-    color: #999;
+    color: #333;
     transition: .3s;
 }
 
@@ -484,7 +484,6 @@ h1::after {
     }
 
     .contentsNav li a {
-        color: #333;
         padding: .5em 0;
         font-size: 1rem;
         text-orientation: sideways;
