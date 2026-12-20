@@ -1,3 +1,4 @@
+
 // ==========================================
 // 0. Firebaseの初期化設定
 // ==========================================
@@ -15,11 +16,16 @@ const firebaseConfig = {
 if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
 }
+
 const db = firebase.database();
+
 
 // ==========================================
 // 1. メモ・ブログ記事データ
 // ==========================================
+
+// ★現在使用しているmemoPostsをそのまま残す
+
 const memoPosts = [
     {
         id: "post-20261213",
@@ -149,11 +155,25 @@ const memoPosts = [
     }
 ];
 
+
 // ==========================================
 // 2. 画面描画とページ送りの処理
 // ==========================================
+
 let currentPage = 1;
 const itemsPerPage = 10;
+
+// Firebaseの監視処理を管理
+const clapListeners = new Map();
+
+// 既存の監視をすべて解除
+function removeClapListeners() {
+    clapListeners.forEach(function(listener) {
+        listener.ref.off('value', listener.callback);
+    });
+
+    clapListeners.clear();
+}
 
 $(function() {
     renderMemo();
@@ -166,6 +186,10 @@ $(function() {
 });
 
 function renderMemo() {
+
+    // 前のページのFirebase監視を解除
+    removeClapListeners();
+
     const container = $('#memo-container');
     container.empty();
 
@@ -174,12 +198,16 @@ function renderMemo() {
     const currentPosts = memoPosts.slice(startIndex, endIndex);
 
     if (currentPosts.length === 0) {
-        container.html('<section><p style="text-align:center;">記事がありません。</p></section>');
+        container.html(
+            '<section><p style="text-align:center;">記事がありません。</p></section>'
+        );
         return;
     }
 
     $.each(currentPosts, function(index, post) {
+
         let moreHtml = '';
+
         if (post.moreText && post.moreText.trim() !== '') {
             moreHtml = `
                 <p class="more">
@@ -188,104 +216,218 @@ function renderMemo() {
             `;
         }
 
-        const formLink = post.formUrl || 'https://wavebox.me/wave/bm4tc1fdf2s2zz8k/';
+        const formLink = post.formUrl ||
+            'https://wavebox.me/wave/bm4tc1fdf2s2zz8k/';
 
         const postHtml = `
             <section>
                 <p class="date">${post.date}</p>
                 <main>
                     <p>${post.text}</p>
-                    ${post.moreText ? `<div class="more-content">${post.moreText}</div>` : ''}
+
+                    ${post.moreText
+                        ? `<div class="more-content">${post.moreText}</div>`
+                        : ''
+                    }
+
                     <div class="foot">
                         <p class="social">
-                            <!-- スマイルアイコン（クリックでポップアップ＆イエロー持続） -->
-                            <a href="javascript:void(0);" onclick="showSmileMessage(this)"><span class="lnr lnr-smile"></span></a>
 
-                            <!-- ハートアイコン（クリックで拍手＋ピンク持続） -->
-                            <a href="javascript:void(0);" class="clap-btn" onclick="animateClap(this, '${post.id}')"><span class="lnr lnr-heart"></span><span class="clap-count" id="count-${post.id}">0</span></a>
+                            <!-- スマイル -->
+                            <a href="javascript:void(0);"
+                               onclick="showSmileMessage(this)">
+                                <span class="lnr lnr-smile"></span>
+                            </a>
 
-                            <!-- 吹き出しアイコン（クリックでWaveboxを別タブで開く＋黒色持続） -->
-                            <a href="${formLink}" target="_blank" onclick="$(this).find('.lnr-bubble').addClass('active bounce');"><span class="lnr lnr-bubble"></span></a>
+                            <!-- ハート＋カウント -->
+                            <a href="javascript:void(0);"
+                               class="clap-btn"
+                               onclick="animateClap(this, '${post.id}')">
+                                <span class="lnr lnr-heart"></span>
+                                <span class="clap-count"
+                                      id="count-${post.id}">0</span>
+                            </a>
+
+                            <!-- Wavebox -->
+                            <a href="${formLink}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               onclick="$(this).find('.lnr-bubble').addClass('active bounce');">
+                                <span class="lnr lnr-bubble"></span>
+                            </a>
+
                         </p>
+
                         ${moreHtml}
                     </div>
                 </main>
             </section>
         `;
+
         container.append(postHtml);
 
-        // データベースから現在の拍手数をリアルタイム読み込み
-        db.ref('claps/' + post.id).on('value', function(snapshot) {
+        // Firebaseからカウントをリアルタイム取得
+        const clapRef = db.ref('claps/' + post.id);
+
+        const callback = function(snapshot) {
             const count = snapshot.val() || 0;
-            $(`#count-${post.id}`).text(count);
+
+            const countElement = document.getElementById(
+                'count-' + post.id
+            );
+
+            if (countElement) {
+                countElement.textContent = count;
+            }
+        };
+
+        clapRef.on('value', callback);
+
+        // 監視情報を保存
+        clapListeners.set(post.id, {
+            ref: clapRef,
+            callback: callback
         });
+
     });
 
     updatePagination(endIndex);
 }
 
-// 続きを読むの開閉
+
+// ==========================================
+// 3. 続きを読むの開閉
+// ==========================================
+
 function toggleMore(element) {
+
     const $this = $(element);
     const $moreContent = $this.closest('main').find('.more-content');
-    
+
     $moreContent.slideToggle(300, function() {
+
         if ($moreContent.is(':visible')) {
             $this.text('閉じる');
         } else {
             $this.text('続きを読む');
         }
+
     });
 }
 
-// ページ送り
+
+// ==========================================
+// 4. ページ送り
+// ==========================================
+
 function updatePagination(endIndex) {
+
     if (endIndex < memoPosts.length) {
-        $('#btn-next').html(`<a href="javascript:void(0);" onclick="changePage(1)"><i>NEXT</i><span class="lnr lnr-arrow-right-circle"></span></a>`).removeClass('disabled');
+
+        $('#btn-next').html(`
+            <a href="javascript:void(0);" onclick="changePage(1)">
+                <i>NEXT</i>
+                <span class="lnr lnr-arrow-right-circle"></span>
+            </a>
+        `).removeClass('disabled');
+
     } else {
-        $('#btn-next').html(`<i>NEXT</i><span class="lnr lnr-arrow-right-circle"></span>`).addClass('disabled');
+
+        $('#btn-next').html(`
+            <i>NEXT</i>
+            <span class="lnr lnr-arrow-right-circle"></span>
+        `).addClass('disabled');
+
     }
 
     if (currentPage > 1) {
-        $('#btn-prev').html(`<a href="javascript:void(0);" onclick="changePage(-1)"><i>PREV</i><span class="lnr lnr-arrow-left-circle"></span></a>`).removeClass('disabled');
+
+        $('#btn-prev').html(`
+            <a href="javascript:void(0);" onclick="changePage(-1)">
+                <i>PREV</i>
+                <span class="lnr lnr-arrow-left-circle"></span>
+            </a>
+        `).removeClass('disabled');
+
     } else {
-        $('#btn-prev').html(`<i>PREV</i><span class="lnr lnr-arrow-left-circle"></span>`).addClass('disabled');
+
+        $('#btn-prev').html(`
+            <i>PREV</i>
+            <span class="lnr lnr-arrow-left-circle"></span>
+        `).addClass('disabled');
+
     }
+
 }
 
 function changePage(direction) {
+
     currentPage += direction;
+
     renderMemo();
+
     $('body, html').animate({ scrollTop: 0 }, 300);
+
 }
 
+
 // ==========================================
-// 3. 拍手ハートのアニメーション ＋ Firebase送信処理
+// 5. ハートのアニメーション
+//    ＋ Firebaseカウント送信
 // ==========================================
+
 function animateClap(element, postId) {
+
     const $btn = $(element);
     const $heart = $btn.find('.lnr-heart');
 
-    $heart.addClass('active');
-    $heart.removeClass('bounce');
-    void $heart[0].offsetWidth; 
-    $heart.addClass('bounce');
+    const clapRef = db.ref('claps/' + postId);
 
-    const $pop = $('<span class="clap-pop-num">+1</span>');
-    $btn.append($pop);
+    // Firebaseでカウントを1増やす
+    clapRef.transaction(
 
-    setTimeout(function() {
-        $pop.remove();
-    }, 600);
+        function(currentCount) {
+            return (currentCount || 0) + 1;
+        },
 
-    // Firebaseに「+1」を送信
-    db.ref('claps/' + postId).transaction(function(currentCount) {
-        return (currentCount || 0) + 1;
-    });
+        function(error, committed) {
+
+            if (error) {
+                console.error('拍手の送信に失敗しました:', error);
+                return;
+            }
+
+            if (!committed) {
+                return;
+            }
+
+            // 成功した場合のみアニメーション
+            $heart.addClass('active');
+
+            $heart.removeClass('bounce');
+
+            void $heart[0].offsetWidth;
+
+            $heart.addClass('bounce');
+
+            // +1 ポップアップ
+            const $pop = $('<span class="clap-pop-num">+1</span>');
+
+            $btn.append($pop);
+
+            setTimeout(function() {
+                $pop.remove();
+            }, 600);
+
+        }
+
+    );
+
 }
 
+
 // ==========================================
-// 4. スマイルアイコンの「今日のひとこと」処理
+// 6. スマイルアイコンの処理
 // ==========================================
 const smileMessages = [
     "冬です⛄",
@@ -297,21 +439,32 @@ const smileMessages = [
 ];
 
 function showSmileMessage(element) {
+
     const $btn = $(element);
     const $smile = $btn.find('.lnr-smile');
 
     $smile.addClass('active');
+
     $smile.removeClass('bounce');
-    void $smile[0].offsetWidth; 
+
+    void $smile[0].offsetWidth;
+
     $smile.addClass('bounce');
 
     $btn.find('.smile-pop-bubble').remove();
 
-    const randomMsg = smileMessages[Math.floor(Math.random() * smileMessages.length)];
-    const $bubble = $(`<div class="smile-pop-bubble">${randomMsg}</div>`);
+    const randomMsg = smileMessages[
+        Math.floor(Math.random() * smileMessages.length)
+    ];
+
+    const $bubble = $('<div class="smile-pop-bubble"></div>');
+
+    $bubble.text(randomMsg);
+
     $btn.append($bubble);
 
     setTimeout(function() {
         $bubble.remove();
     }, 2000);
+
 }
