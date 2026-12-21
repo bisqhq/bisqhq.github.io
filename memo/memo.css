@@ -227,17 +227,6 @@ section main .foot .social {
     margin-right: 1px;
 }
 
-/* カウント数字の位置 */
-.clap-btn .clap-count {
-    margin-left: 0;
-    margin-right: 5px;
-}
-
-/* ハートのカウント数字の位置調整 */
-.clap-btn .clap-count {
-    position: relative;
-    left: -6px;
-}
 
 /* 1. ホバー時 ＆ クリック後の色持続（activeクラス） */
 .social a:hover .lnr-heart,
@@ -298,5 +287,33 @@ section main .foot .social {
     vertical-align: middle;
     line-height: 1;
     font-weight: normal;
+    user-select: none;
+}
+
+
+/* ==========================================
+   ハートカウントの位置・サイズ調整
+   ========================================== */
+
+/* ハートと数字の間隔 */
+.clap-btn .lnr-heart {
+    margin-right: 1px;
+}
+
+/* カウント数字 */
+.clap-btn .clap-count {
+    display: inline-block !important;
+    width: 1.5em;
+    margin: 0 5px 0 0;
+    font-family: 'Alegreya', serif;
+    font-size: 15px !important;
+    color: #888;
+    line-height: 1;
+    text-align: left;
+    vertical-align: baseline;
+    position: relative;
+    left: 2px;
+    top: -2px;
+    visibility: hidden;
     user-select: none;
 }
