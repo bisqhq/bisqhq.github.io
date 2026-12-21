@@ -233,12 +233,6 @@ function renderMemo() {
                     <div class="foot">
                         <p class="social">
 
-                            <!-- スマイル -->
-                            <a href="javascript:void(0);"
-                               onclick="showSmileMessage(this)">
-                                <span class="lnr lnr-smile"></span>
-                            </a>
-
                             <!-- ハート＋カウント -->
                             <a href="javascript:void(0);"
                                class="clap-btn"
