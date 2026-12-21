@@ -269,17 +269,21 @@ function renderMemo() {
         // Firebaseからカウントをリアルタイム取得
         const clapRef = db.ref('claps/' + post.id);
 
-        const callback = function(snapshot) {
-            const count = snapshot.val() || 0;
+const callback = function(snapshot) {
+    const count = Number(snapshot.val()) || 0;
 
-            const countElement = document.getElementById(
-                'count-' + post.id
-            );
+    const countElement = document.getElementById(
+        'count-' + post.id
+    );
 
-            if (countElement) {
-                countElement.textContent = count;
-            }
-        };
+    if (countElement) {
+        countElement.textContent = count;
+
+        // 0なら非表示、1以上なら表示
+        countElement.style.display =
+            count > 0 ? 'inline-block' : 'none';
+    }
+};
 
         clapRef.on('value', callback);
 
