@@ -239,10 +239,6 @@ section main .foot .social {
     color: #FC5185 !important; /* ピンク */
 }
 
-.social a:hover .lnr-smile,
-.social a .lnr-smile.active {
-    color: #FFB300 !important; /* イエロー */
-}
 
 /* 吹き出しのホバー後・クリック後の色を黒（#333333）に指定 */
 .social a:hover .lnr-bubble,
@@ -252,7 +248,6 @@ section main .foot .social {
 
 /* 2. ぽよんと跳ねるアニメーション */
 .social a span.lnr-heart.bounce,
-.social a span.lnr-smile.bounce,
 .social a span.lnr-bubble.bounce {
     animation: heartBounce 0.35s ease-in-out !important;
 }
@@ -298,49 +293,4 @@ section main .foot .social {
     line-height: 1;
     font-weight: normal;
     user-select: none;
-}
-
-/* 5. スマイルのポップアップ吹き出し（本体を左へシフト） */
-.smile-pop-bubble {
-    position: absolute;
-    bottom: 32px;
-    left: -13px;               /* ★吹き出し本体を左へしっかり移動 */
-    min-width: 130px;
-    width: max-content;
-    max-width: 200px;
-    background: #ffffff;
-    color: #444444;
-    border: 1px solid #cccccc;
-    padding: 6px 10px;
-    border-radius: 4px;
-    font-size: 11px;
-    white-space: normal;
-    text-align: center;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    pointer-events: none;
-    z-index: 100;
-    animation: smilePop 2s ease-out forwards;
-}
-
-/* 吹き出しの矢印（▽）の位置：左端基準で固定 */
-.smile-pop-bubble::before,
-.smile-pop-bubble::after {
-    content: "";
-    position: absolute;
-    left: 15px;                /* ★▽の位置はそのままキープ */
-    width: 0;
-    height: 0;
-    border-style: solid;
-}
-
-.smile-pop-bubble::before {
-    top: 100%;
-    border-width: 5px 5px 0 5px;
-    border-color: #cccccc transparent transparent transparent;
-}
-
-.smile-pop-bubble::after {
-    top: calc(100% - 1px);
-    border-width: 4px 4px 0 4px;
-    border-color: #ffffff transparent transparent transparent;
 }
