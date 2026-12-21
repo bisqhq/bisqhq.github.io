@@ -301,19 +301,23 @@ section main .foot .social {
     margin-right: 1px;
 }
 
-/* ハートカウントの位置・サイズ調整 */
 .clap-btn .clap-count {
     width: 1.5em;
-    margin: 0 2px 0 0;
+    margin: 0;
     font-family: 'Crimson Text', serif;
-    font-size: 15px !important;
+    font-size: 13px !important; /* 15px → 13px */
     color: #888;
     line-height: 1;
     text-align: left;
     vertical-align: baseline;
     position: relative;
-    left: 0;
+    left: -2px; /* 数字を左へ */
     top: -2px;
     visibility: hidden;
     user-select: none;
+}
+
+.clap-btn + a .lnr-bubble {
+    position: relative;
+    left: -3px;
 }
