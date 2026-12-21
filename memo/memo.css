@@ -300,19 +300,18 @@ section main .foot .social {
     margin-right: 1px;
 }
 
-/* カウント数字 */
+/* ハートカウントの位置・サイズ調整 */
 .clap-btn .clap-count {
-    display: inline-block !important;
     width: 1.5em;
-    margin: 0 5px 0 0;
-    font-family: 'Alegreya', serif;
+    margin: 0 2px 0 0;
+    font-family: 'Crimson Text', serif;
     font-size: 15px !important;
     color: #888;
     line-height: 1;
     text-align: left;
     vertical-align: baseline;
     position: relative;
-    left: 2px;
+    left: 0;
     top: -2px;
     visibility: hidden;
     user-select: none;
