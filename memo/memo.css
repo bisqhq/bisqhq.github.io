@@ -279,12 +279,11 @@ section main .foot .social {
 
 /* 4. ハートの横にカウント数字を表示 */
 .clap-count {
-    display: inline-block !important;
+    display: none;
     font-family: 'Alegreya', serif;
     font-size: 12px !important;
     color: #888;
     vertical-align: middle;
-    margin-left: 1px;
     line-height: 1;
     font-weight: normal;
     user-select: none;
