@@ -233,6 +233,12 @@ section main .foot .social {
     margin-right: 5px;
 }
 
+/* ハートのカウント数字の位置調整 */
+.clap-btn .clap-count {
+    position: relative;
+    left: -6px;
+}
+
 /* 1. ホバー時 ＆ クリック後の色持続（activeクラス） */
 .social a:hover .lnr-heart,
 .social a .lnr-heart.active {
