@@ -222,6 +222,17 @@ section main .foot .social {
     transition: transform 0.1s ease, color 0.3s ease;
 }
 
+/* ハートと数字の距離 */
+.clap-btn .lnr-heart {
+    margin-right: 1px;
+}
+
+/* カウント数字の位置 */
+.clap-btn .clap-count {
+    margin-left: 0;
+    margin-right: 5px;
+}
+
 /* 1. ホバー時 ＆ クリック後の色持続（activeクラス） */
 .social a:hover .lnr-heart,
 .social a .lnr-heart.active {
