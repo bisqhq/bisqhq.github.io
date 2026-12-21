@@ -528,3 +528,10 @@ h1::after {
     h1 {
   font-family: 'Shippori Mincho B1', serif;
 }
+
+.ft {
+    width: 100%;
+    text-align: right;
+    padding: 0 20px 20px 0;
+    box-sizing: border-box;
+}
