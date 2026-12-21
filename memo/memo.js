@@ -274,8 +274,8 @@ const callback = function(snapshot) {
         countElement.textContent = count;
 
         // 0なら非表示、1以上なら表示
-        countElement.style.display =
-            count > 0 ? 'inline-block' : 'none';
+countElement.style.visibility =
+    count > 0 ? 'visible' : 'hidden';
     }
 };
 
