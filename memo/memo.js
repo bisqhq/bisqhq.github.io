@@ -32,6 +32,7 @@ const memoPosts = [
         date: "2026.12.21",
         text: "test",
         moreText: "",
+        pinned: true,
     }
 ];
 
@@ -73,9 +74,15 @@ function renderMemo() {
     const container = $('#memo-container');
     container.empty();
 
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    const endIndex = startIndex + itemsPerPage;
-    const currentPosts = memoPosts.slice(startIndex, endIndex);
+// 固定記事を先頭に、それ以外を後ろに並べる
+const sortedPosts = [
+    ...memoPosts.filter(post => post.pinned),
+    ...memoPosts.filter(post => !post.pinned)
+];
+
+const startIndex = (currentPage - 1) * itemsPerPage;
+const endIndex = startIndex + itemsPerPage;
+const currentPosts = sortedPosts.slice(startIndex, endIndex);
 
     if (currentPosts.length === 0) {
         container.html(
@@ -169,7 +176,7 @@ countElement.style.visibility =
 
     });
 
-    updatePagination(endIndex);
+updatePagination(endIndex, sortedPosts.length);
 }
 
 
@@ -198,9 +205,9 @@ function toggleMore(element) {
 // 4. ページ送り
 // ==========================================
 
-function updatePagination(endIndex) {
+function updatePagination(endIndex, totalPosts) {
 
-    if (endIndex < memoPosts.length) {
+    if (endIndex < totalPosts) {
 
         $('#btn-next').html(`
             <a href="javascript:void(0);" onclick="changePage(1)">
