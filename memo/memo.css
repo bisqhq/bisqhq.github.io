@@ -305,13 +305,13 @@ section main .foot .social {
     width: 1.5em;
     margin: 0;
     font-family: 'Crimson Text', serif;
-    font-size: 13px !important; /* 15px → 13px */
+    font-size: 13px !important;
     color: #888;
     line-height: 1;
     text-align: left;
     vertical-align: baseline;
     position: relative;
-    left: -2px; /* 数字を左へ */
+    left: -3px;
     top: -2px;
     visibility: hidden;
     user-select: none;
@@ -319,5 +319,5 @@ section main .foot .social {
 
 .clap-btn + a .lnr-bubble {
     position: relative;
-    left: -3px;
+    left: -4px;
 }
