@@ -247,7 +247,7 @@ html {
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    filter: blur(0.5px);
+    filter: blur(1.5px);
     transition: opacity 0.2s ease;
 }
 
