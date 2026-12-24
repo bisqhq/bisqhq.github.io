@@ -28,6 +28,12 @@ const db = firebase.database();
 
 const memoPosts = [
     {
+        id: "post-20261224",
+        date: "2026.12.24",
+        text: "もう好きってことを隠さなくてよくなった爆豪が好きな子に拗ねたように言う「やだ」ばかり集めたい。言葉そのものでも、態度でも。",
+        moreText: "",
+    },
+    {
         id: "post-20261221",
         date: "2026.12.21",
         text: '<span style="color:#888; font-size:10px;">𖡡　固定</span><br>小ネタや小ネタ未満のぼやきを雑多に呟きます。詳しくは追記にて。',
