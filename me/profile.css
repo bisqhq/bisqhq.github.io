@@ -13,12 +13,12 @@
 
 /* root */
 :root {
-    --color: #8794bf;
-    --color2: #fbded5;
-    --color3: #c09cbc;
-    --gray: #efefef;
-    --white: #ffffff;
-    --black: #222;
+    --color: #eee7e0;
+    --color2: #eee;
+    --color3: #999;
+    --gray: #eee;
+    --white: #fff;
+    --black: #333;
     --en-font1: "Great Vibes", cursive;
     --en-font2: "EB Garamond", "Zen Maru Gothic", serif;
 }
